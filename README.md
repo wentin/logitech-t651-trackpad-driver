@@ -20,7 +20,7 @@ When running with `swift run`, allow **Input Monitoring** and **Accessibility** 
 | One-finger pointer movement | Implemented | Synthesized from raw contact movement; physical tracking feel still needs device testing. |
 | One-finger tap-to-click | Implemented | A short, stationary tap posts a left click. |
 | Double-click | Implemented | Two quick stationary one-finger taps post a second left click marked with Quartz click state 2. |
-| Two-finger tap | Implemented | A short, stationary two-contact tap posts a right click. |
+| Two-finger tap | Implemented | A short, stationary two-contact tap posts a right click, including tapping a second finger while the first remains down. |
 | Two-finger scroll | Implemented | Posts scroll events. It has no momentum/inertial phase. |
 | Pinch | Implemented as a substitute | Sends Option-Command-Equal/Minus for Accessibility Zoom, magnifying the whole display rather than the app under the pointer. It is not Apple's native pinch-to-zoom event. |
 | Three- or four-finger swipe | Not available through the current input path | The gesture engine has swipe mappings, but the T651 report decoder currently extracts at most two contacts, so these gestures cannot reach that code. |

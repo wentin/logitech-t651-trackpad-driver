@@ -25,6 +25,15 @@ final class GestureEngineTests: XCTestCase {
         XCTAssertEqual(engine.process([], at: 1.1), [.rightClick])
     }
 
+    func testSecondFingerTapWithAnchorHeldEmitsRightClick() {
+        var engine = GestureEngine()
+        engine.process([contact(1, 0.5, 0.5)], at: 1)
+        engine.process([contact(1, 0.5, 0.5), contact(2, 0.55, 0.5)], at: 1.05)
+
+        XCTAssertEqual(engine.process([contact(1, 0.5, 0.5)], at: 1.15), [.rightClick])
+        XCTAssertTrue(engine.process([], at: 1.2).isEmpty)
+    }
+
     func testOneFingerMovementEmitsPointerDelta() {
         var engine = GestureEngine()
         engine.process([contact(1, 0.5, 0.5)], at: 1)

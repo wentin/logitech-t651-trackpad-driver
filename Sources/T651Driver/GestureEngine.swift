@@ -39,7 +39,9 @@ struct GestureEngine {
         center: Position,
         distance: Double,
         time: TimeInterval,
-        tapEligible: Bool
+        tapEligible: Bool,
+        anchorID: Int?,
+        anchorPosition: Position?
     )?
     private var twoFingerMode: TwoFingerMode = .undecided
     private var lastPinchDistance: Double?
@@ -91,6 +93,7 @@ struct GestureEngine {
                 actions.append(.rightClick)
                 lastSingleTap = nil
             }
+
             if let action = finishMultiTouchSwipe() {
                 actions.append(action)
             }
@@ -109,6 +112,25 @@ struct GestureEngine {
         }
 
         if count == 1 {
+            if previousContacts.count == 2,
+               let current = contacts.first,
+               let start = twoFingerStart,
+               start.tapEligible,
+               start.anchorID == current.id,
+               let anchorPosition = start.anchorPosition,
+               case .undecided = twoFingerMode,
+               time >= start.time,
+               time - start.time <= tapDuration,
+               distance(
+                from: anchorPosition,
+                to: Position(x: current.x, y: current.y)
+               ) <= tapMovement,
+               let endCenter = centroid(previousContacts),
+               distance(from: start.center, to: endCenter) <= tapMovement,
+               abs(separation(previousContacts) - start.distance) <= tapMovement {
+                actions.append(.rightClick)
+                lastSingleTap = nil
+            }
             if let current = contacts.first, previousContacts.isEmpty {
                 singleTouchStart = (Position(x: current.x, y: current.y), time)
             } else if previousContacts.count > 1 {
@@ -133,7 +155,14 @@ struct GestureEngine {
             lastSingleTap = nil
             let currentSeparation = separation(contacts)
             if previousContacts.count != 2 {
-                twoFingerStart = (center, currentSeparation, time, previousContacts.count <= 1)
+                twoFingerStart = (
+                    center,
+                    currentSeparation,
+                    time,
+                    previousContacts.count <= 1,
+                    previousContacts.first?.id,
+                    previousContacts.first.map { Position(x: $0.x, y: $0.y) }
+                )
                 twoFingerMode = .undecided
                 lastPinchDistance = currentSeparation
             } else if let start = twoFingerStart, let previousCenter = centroid(previousContacts) {
