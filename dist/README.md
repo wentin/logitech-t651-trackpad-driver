@@ -9,8 +9,7 @@ This app is ad-hoc signed and is **not** Developer ID signed or notarized by App
 ## Install and start
 
 1. Copy `T651Driver.app` to `~/Applications` or `/Applications`.
-2. In **System Settings → Privacy & Security → Input Monitoring**, add `T651Driver.app` and enable its toggle.
-3. In **System Settings → Privacy & Security → Accessibility**, add `T651Driver.app` and enable its toggle.
+2. In **System Settings → Privacy & Security → Device Control and Data Access**, add `T651Driver.app` and enable its toggle. On macOS versions that show separate controls, enable `T651Driver.app` in both **Input Monitoring** and **Accessibility**.
 4. Start it from Finder, or run the command matching where you installed it:
 
    ```sh
@@ -35,6 +34,6 @@ Three- and four-finger swipes are not currently available: the T651 report decod
 
 ## Permissions and troubleshooting
 
-Input Monitoring is needed to read the T651's raw touch reports. Accessibility is needed to post pointer, click, scroll, and keyboard events. Restart the app after changing either permission. If the driver cannot open the HID manager, check that the permission is enabled for **T651Driver.app** itself—not only for Terminal.
+The permission is needed to read the T651's raw touch reports and post pointer, click, scroll, and keyboard events. Restart the app after changing it. If the driver cannot open the HID manager, check that the permission is enabled for **T651Driver.app** itself—not only for Terminal.
 
 This package has not been validated on every T651 firmware or macOS version. Gesture recognition and Bluetooth behavior may vary by device.

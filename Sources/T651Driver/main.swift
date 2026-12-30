@@ -3,8 +3,9 @@ import Foundation
 
 if !AXIsProcessTrusted() {
     fputs(
-        "Accessibility permission is required to post scroll and shortcut events. " +
-        "Grant it to T651Driver.app in System Settings > Privacy & Security, then restart the driver.\n",
+        "A macOS permission is required to post scroll and shortcut events. " +
+        "Grant T651Driver.app access under System Settings > Privacy & Security > Device Control and Data Access, " +
+        "or enable Input Monitoring and Accessibility separately on older macOS, then restart the driver.\n",
         stderr
     )
 }

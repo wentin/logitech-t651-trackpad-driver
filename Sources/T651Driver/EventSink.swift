@@ -10,8 +10,9 @@ final class EventSink {
             if !warnedMissingAccessibility {
                 warnedMissingAccessibility = true
                 fputs(
-                    "Gesture recognized, but macOS blocked the shortcut. Grant Accessibility to T651Driver.app " +
-                    "in System Settings > Privacy & Security, then restart the driver.\n",
+                    "Gesture recognized, but macOS blocked the shortcut. Grant T651Driver.app access under " +
+                    "System Settings > Privacy & Security > Device Control and Data Access, or enable " +
+                    "Accessibility separately on older macOS, then restart the driver.\n",
                     stderr
                 )
             }

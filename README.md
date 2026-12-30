@@ -15,7 +15,7 @@ swift test
 swift run t651-driver
 ```
 
-When running with `swift run`, allow **Input Monitoring** and **Accessibility** for your terminal app. For the bundled app or login item, allow both permissions for **T651Driver.app**. The process does not open the T651 exclusively; native pointer movement and clicking stay active. Press Ctrl+C to stop a manually launched process. Restart the driver after changing permissions.
+On newer macOS versions, grant permission under **System Settings → Privacy & Security → Device Control and Data Access**. On older versions, enable **Input Monitoring** and **Accessibility** separately. When running with `swift run`, grant access to your terminal app; for the bundled app or login item, grant it to **T651Driver.app**. The process does not open the T651 exclusively; native pointer movement and clicking stay active. Press Ctrl+C to stop a manually launched process. Restart the driver after changing permissions.
 
 ## Gesture compatibility audit
 
@@ -31,7 +31,7 @@ When running with `swift run`, allow **Input Monitoring** and **Accessibility** 
 | Three-/four-finger tap, rotation, pressure/force click, native momentum | Not implemented | The current driver does not decode or emit these behaviors. |
 | Native Magic Trackpad gesture events | Not supported | This user-space translator cannot make macOS treat the T651 as an Apple trackpad. |
 
-These are code-path capabilities, not a full hardware certification. The two-finger gestures require the T651 to deliver two active contacts and an empty-contact report on lift. Enable **Accessibility → Zoom → Use keyboard shortcuts to zoom** for pinch zoom. Input Monitoring and Accessibility permissions are required for the driver.
+These are code-path capabilities, not a full hardware certification. The two-finger gestures require the T651 to deliver two active contacts and an empty-contact report on lift. Enable **Accessibility → Zoom → Use keyboard shortcuts to zoom** for pinch zoom. The driver also needs the permission shown as **Device Control and Data Access** on newer macOS versions, or separate Input Monitoring and Accessibility permissions on older versions.
 
 ## Device and protocol limits
 

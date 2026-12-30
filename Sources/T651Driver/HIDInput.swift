@@ -178,7 +178,8 @@ private enum DriverError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case .couldNotOpenDevice(let result):
-            "Could not open the HID manager (IOKit error \(result)). Check Input Monitoring permission."
+            "Could not open the HID manager (IOKit error \(result)). Check Device Control and Data Access " +
+            "or Input Monitoring on older macOS."
         }
     }
 }
