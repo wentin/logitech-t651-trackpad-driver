@@ -13,14 +13,21 @@ swift run t651-driver
 
 When running with `swift run`, allow **Input Monitoring** and **Accessibility** for your terminal app. For the bundled app or login item, allow both permissions for **T651Driver.app**. The process does not open the T651 exclusively; native pointer movement and clicking stay active. Press Ctrl+C to stop a manually launched process. Restart the driver after changing permissions.
 
-## Initial gesture mappings
+## Gesture compatibility audit
 
-- One-finger movement and short stationary tap-to-click: synthesized from raw touch reports.
-- Two-finger movement is classified as either scrolling or pinching until the fingers lift; a pinch emits zoom only, without also scrolling. Pinch out/in uses system-wide Accessibility Zoom.
-- Three-finger horizontal swipe: switch Spaces; vertical swipe: Mission Control/App Exposé.
-- Four-finger horizontal swipe: switch Spaces; vertical swipe: Mission Control/App Exposé.
+| Gesture | Status in this driver | Behavior and limitation |
+| --- | --- | --- |
+| One-finger pointer movement | Implemented | Synthesized from raw contact movement; physical tracking feel still needs device testing. |
+| One-finger tap-to-click | Implemented | A short, stationary tap posts a left click. |
+| Double-click | Implemented | Two quick stationary one-finger taps post a second left click marked with Quartz click state 2. |
+| Two-finger tap | Implemented | A short, stationary two-contact tap posts a right click. |
+| Two-finger scroll | Implemented | Posts scroll events. It has no momentum/inertial phase. |
+| Pinch | Implemented as a substitute | Sends Option-Command-Equal/Minus for Accessibility Zoom, magnifying the whole display rather than the app under the pointer. It is not Apple's native pinch-to-zoom event. |
+| Three- or four-finger swipe | Not available through the current input path | The gesture engine has swipe mappings, but the T651 report decoder currently extracts at most two contacts, so these gestures cannot reach that code. |
+| Three-/four-finger tap, rotation, pressure/force click, native momentum | Not implemented | The current driver does not decode or emit these behaviors. |
+| Native Magic Trackpad gesture events | Not supported | This user-space translator cannot make macOS treat the T651 as an Apple trackpad. |
 
-Pinch zoom uses macOS's Option-Command-Equal and Option-Command-Minus Accessibility Zoom shortcuts. Enable **Accessibility → Zoom → Use keyboard shortcuts to zoom** first. This magnifies the whole display, not just the page, and is not the native app-level Magic Trackpad pinch gesture. Space switching uses macOS's Control+Left/Right shortcuts, which must be enabled in Keyboard Shortcuts. These mappings are intentionally a first pass, not a claim of full Magic Trackpad parity.
+These are code-path capabilities, not a full hardware certification. The two-finger gestures require the T651 to deliver two active contacts and an empty-contact report on lift. Enable **Accessibility → Zoom → Use keyboard shortcuts to zoom** for pinch zoom. Input Monitoring and Accessibility permissions are required for the driver.
 
 ## Device and protocol limits
 

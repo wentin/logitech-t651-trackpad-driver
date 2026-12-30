@@ -22,7 +22,11 @@ final class EventSink {
         case .pointer(let dx, let dy):
             movePointer(dx: dx, dy: dy)
         case .click:
-            click()
+            click(button: .left, downType: .leftMouseDown, upType: .leftMouseUp, clickState: 1)
+        case .doubleClick:
+            click(button: .left, downType: .leftMouseDown, upType: .leftMouseUp, clickState: 2)
+        case .rightClick:
+            click(button: .right, downType: .rightMouseDown, upType: .rightMouseUp, clickState: 1)
         case .scroll(let dx, let dy):
             postScroll(dx: dx, dy: dy)
         case .missionControl:
@@ -68,20 +72,27 @@ final class EventSink {
         event.post(tap: .cghidEventTap)
     }
 
-    private func click() {
+    private func click(
+        button: CGMouseButton,
+        downType: CGEventType,
+        upType: CGEventType,
+        clickState: Int64
+    ) {
         guard let location = CGEvent(source: nil)?.location else { return }
         let down = CGEvent(
             mouseEventSource: nil,
-            mouseType: .leftMouseDown,
+            mouseType: downType,
             mouseCursorPosition: location,
-            mouseButton: .left
+            mouseButton: button
         )
         let up = CGEvent(
             mouseEventSource: nil,
-            mouseType: .leftMouseUp,
+            mouseType: upType,
             mouseCursorPosition: location,
-            mouseButton: .left
+            mouseButton: button
         )
+        down?.setIntegerValueField(.mouseEventClickState, value: clickState)
+        up?.setIntegerValueField(.mouseEventClickState, value: clickState)
         down?.post(tap: .cghidEventTap)
         up?.post(tap: .cghidEventTap)
     }

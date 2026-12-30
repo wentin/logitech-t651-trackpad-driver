@@ -9,6 +9,22 @@ final class GestureEngineTests: XCTestCase {
         XCTAssertEqual(engine.process([], at: 1.1), [.click])
     }
 
+    func testTwoQuickOneFingerTapsEmitDoubleClick() {
+        var engine = GestureEngine()
+        engine.process([contact(1, 0.5, 0.5)], at: 1)
+        XCTAssertEqual(engine.process([], at: 1.1), [.click])
+
+        engine.process([contact(1, 0.5, 0.5)], at: 1.3)
+        XCTAssertEqual(engine.process([], at: 1.4), [.doubleClick])
+    }
+
+    func testTwoFingerTapEmitsRightClick() {
+        var engine = GestureEngine()
+        engine.process([contact(1, 0.45, 0.5), contact(2, 0.55, 0.5)], at: 1)
+
+        XCTAssertEqual(engine.process([], at: 1.1), [.rightClick])
+    }
+
     func testOneFingerMovementEmitsPointerDelta() {
         var engine = GestureEngine()
         engine.process([contact(1, 0.5, 0.5)], at: 1)
@@ -39,6 +55,14 @@ final class GestureEngineTests: XCTestCase {
         }
         XCTAssertEqual(dx, 0, accuracy: 0.001)
         XCTAssertEqual(dy, 80, accuracy: 0.001)
+    }
+
+    func testTwoFingerScrollDoesNotBecomeRightClickOnRelease() {
+        var engine = GestureEngine()
+        engine.process([contact(1, 0.4, 0.5), contact(2, 0.6, 0.5)], at: 1)
+        engine.process([contact(1, 0.4, 0.48), contact(2, 0.6, 0.48)], at: 1.1)
+
+        XCTAssertFalse(engine.process([], at: 1.2).contains(.rightClick))
     }
 
     func testThreeFingerHorizontalSwipeChangesSpace() {
@@ -75,6 +99,7 @@ final class GestureEngineTests: XCTestCase {
 
         let continuedPinch = engine.process([contact(1, 0.46, 0.51), contact(2, 0.64, 0.51)], at: 1.3)
         XCTAssertFalse(continuedPinch.contains(where: isScroll))
+        XCTAssertFalse(engine.process([], at: 1.4).contains(.rightClick))
     }
 
     func testPinchReleaseDoesNotEmitTapClick() {
