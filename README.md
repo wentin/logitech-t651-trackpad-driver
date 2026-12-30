@@ -2,6 +2,10 @@
 
 This is an experimental user-space macOS gesture translator for the Logitech T651. It enables the T651's Logitech HID++ TouchpadRawXY feature, decodes its raw contact reports, and posts pointer, click, scroll, and keyboard events. It does **not** make macOS identify the device as an Apple Magic Trackpad, and its gestures will not appear as native trackpad gestures in System Settings.
 
+## Prebuilt app
+
+The universal app bundle for Apple Silicon and Intel Macs is in [`dist/T651Driver.app`](dist/T651Driver.app). Install and permission instructions are in [`dist/README.md`](dist/README.md). The bundle is ad-hoc signed and not notarized; it is an experimental build, not a public signed release.
+
 ## Build and run
 
 Requires macOS 13 or later and the Swift toolchain:
