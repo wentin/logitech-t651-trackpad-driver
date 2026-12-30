@@ -31,6 +31,20 @@ On newer macOS versions, grant permission under **System Settings → Privacy & 
 | Three-/four-finger tap, rotation, pressure/force click, native momentum | Not implemented | The current driver does not decode or emit these behaviors. |
 | Native Magic Trackpad gesture events | Not supported | This user-space translator cannot make macOS treat the T651 as an Apple trackpad. |
 
+### Gesture demonstrations
+
+Pinch spreads two contacts apart and sends the configured Accessibility Zoom shortcut:
+
+<p align="center">
+  <img src="docs/images/pinch-to-zoom.gif" alt="Animation showing two fingers spreading apart on a T651 to trigger system-wide Accessibility Zoom" width="640">
+</p>
+
+For right-click, keep the first finger on the pad, briefly touch with a second finger, then lift that second finger:
+
+<p align="center">
+  <img src="docs/images/two-finger-right-click.gif" alt="Animation showing one finger held on the T651 while a second finger taps and lifts to trigger right-click" width="640">
+</p>
+
 These are code-path capabilities, not a full hardware certification. The two-finger gestures require the T651 to deliver two active contacts and an empty-contact report on lift. Enable **Accessibility → Zoom → Use keyboard shortcuts to zoom** for pinch zoom. The driver also needs the permission shown as **Device Control and Data Access** on newer macOS versions, or separate Input Monitoring and Accessibility permissions on older versions.
 
 ## Device and protocol limits
